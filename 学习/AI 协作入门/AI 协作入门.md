@@ -52,8 +52,6 @@
 
 ![AI 协作的四个使用场景](assets/work-examples.html)
 
-烹饪计时器来自[一位开发者的实际使用经历](https://simonwillison.net/2025/Dec/23/cooking-with-claude/)，上面的界面是示意。
-
 **不必做这里的例子。** 下次遇到一个问题时，除了寻找现成的工具，也可以试试让 AI 帮你做一个。想做什么，就直接告诉你现在使用的 AI；具体怎么做，不懂就问。
 
 ### 认识 Agent（智能体）：让 AI 直接做事

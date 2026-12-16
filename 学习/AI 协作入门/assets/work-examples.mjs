@@ -13,6 +13,24 @@ class WorkExamples extends HTMLElement{
  connectedCallback(){
   this.abort=new AbortController(); const opt={signal:this.abort.signal};
   const q=s=>this.querySelector(s);
+  const tabs=Array.from(this.querySelectorAll('[role="tab"]'));
+  const panels=Array.from(this.querySelectorAll('[role="tabpanel"]'));
+  const select=(index,focus=false)=>{
+   tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+   panels.forEach((panel,i)=>{const active=i===index;panel.dataset.active=String(active);panel.inert=!active;panel.setAttribute('aria-hidden',String(!active));});
+   if(focus)tabs[index].focus();
+  };
+  tabs.forEach((tab,i)=>{
+   tab.addEventListener('click',()=>select(i),opt);
+   tab.addEventListener('keydown',event=>{
+    const next=({ArrowDown:(i+1)%tabs.length,ArrowRight:(i+1)%tabs.length,ArrowUp:(i+tabs.length-1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1})[event.key];
+    if(next!==undefined){event.preventDefault();select(next,true);}
+   },opt);
+  });
+  const orientation=()=>q('.tabs').setAttribute('aria-orientation',getComputedStyle(q('.tabs')).display==='grid'?'horizontal':'vertical');
+  this.layoutObserver=new ResizeObserver(orientation);
+  this.layoutObserver.observe(this);
+  orientation();select(0);
   const time=q('[data-time]'),stage=q('[data-stage]'),button=q('[data-start]'),slider=q('[data-slider]');
   let elapsed=0,started=null,interval=null;
   const stop=()=>{clearInterval(interval);interval=null;started=null;};
@@ -38,6 +56,6 @@ class WorkExamples extends HTMLElement{
   const checkbox=q('[data-extension]'),toggle=()=>this.querySelectorAll('[data-unit]').forEach(x=>x.hidden=!checkbox.checked);
   checkbox.addEventListener('change',toggle,opt);toggle();
  }
- disconnectedCallback(){this.abort?.abort();this.cleanup?.();}
+ disconnectedCallback(){this.abort?.abort();this.layoutObserver?.disconnect();this.cleanup?.();}
 }
 if(!customElements.get('ai-work-examples'))customElements.define('ai-work-examples',WorkExamples);

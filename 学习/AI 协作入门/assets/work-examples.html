@@ -3,11 +3,25 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:transparent;color:var(--ann-text,CanvasText);font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--line:var(--ann-border,#aaa);--muted:var(--ann-muted,currentColor);--accent:var(--ann-accent,currentColor)}
-ai-work-examples{display:grid;gap:22px;min-width:0}
-section{display:grid;gap:9px;min-width:0;border-top:1px solid var(--line);padding-top:12px}
+ai-work-examples{display:block;container-type:inline-size;min-width:0}
+.layout{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;border-block:1px solid var(--line);padding-block:10px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--line);padding-right:9px}
+.tabs button{border:0;border-radius:3px;padding:7px 8px;text-align:left;font-size:14px;line-height:1.4;min-height:36px}
+.tabs button[aria-selected="true"]{background:var(--ann-hover,transparent);box-shadow:inset 2px 0 var(--accent);font-weight:650}
+.panels{display:grid;min-width:0}
+section{grid-area:1/1;align-self:start;display:grid;gap:6px;min-width:0;visibility:hidden}
+section[data-active="true"]{visibility:visible}
+section>h2{font-size:15px}
+section>p{font-size:13px;color:var(--muted)}
+@container (max-width:490px){
+.layout{grid-template-columns:minmax(0,1fr);gap:10px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:0 0 6px}
+.tabs button{text-align:center;font-size:13px;padding:5px 4px}
+.tabs button[aria-selected="true"]{box-shadow:inset 0 -2px var(--accent)}
+}
 h2,p,figure{margin:0}h2{font-size:16px;font-weight:650}small,.muted{font-size:13px;color:var(--muted)}
-.demo{max-width:480px;width:100%;margin-inline:auto;display:grid;gap:9px}
-.timer{text-align:center;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.2;font-weight:600}
+.demo{max-width:340px;width:100%;margin-inline:auto;display:grid;gap:5px}
+.timer{text-align:center;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2;font-weight:600}
 .controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:6px 15px;cursor:pointer;min-height:36px}
 button:disabled{opacity:.55;cursor:default}
@@ -19,19 +33,29 @@ svg{display:block;width:100%;height:auto}svg text{font:11px system-ui,sans-serif
 .cursor{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 2}
 .plot{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-linecap:round}
 .range-row{display:flex;align-items:center;gap:12px}.range-row input{flex:1;min-width:0;accent-color:var(--accent)}
-.formula{font-size:17px;text-align:center}
-.trees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.formula{font-size:16px;text-align:center}
+section[data-panel="1"] .demo svg{max-width:270px;margin-inline:auto}
+section[data-panel="0"] .demo svg{max-width:320px;margin-inline:auto}
+.trees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .trees h3{font-size:14px;margin:0 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-left:7px;padding-left:10px;border-left:1px solid var(--line)}.tree li{font-size:13px;overflow-wrap:anywhere;margin-block:3px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-left:7px;padding-left:10px;border-left:1px solid var(--line)}.tree li{font-size:13px;overflow-wrap:anywhere;margin-block:1px;line-height:1.45}
 .tree .dir{font-weight:600}.tree .file{font-weight:400}.tree .index{color:var(--accent)}
 .shop-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.shop-head label{font-size:13px;display:flex;gap:5px;align-items:center}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.product{min-width:0;border-top:1px solid var(--line);padding-top:8px;display:grid;gap:5px}.product svg{max-width:125px;margin:auto}.price{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}.unit{border-top:1px dashed var(--line);padding-top:5px;font-weight:600;color:var(--accent)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.product{min-width:0;border-top:1px solid var(--line);padding-top:5px;display:grid;gap:3px;font-size:13px}.product svg{max-width:76px;margin:auto}.price{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}.unit{border-top:1px dashed var(--line);padding-top:5px;font-weight:600;color:var(--accent)}
 [hidden]{display:none!important}
 @media(max-width:380px){.trees,.products{gap:10px}.tree ul{padding-left:6px;margin-left:4px}}
 </style></head><body>
 <ai-work-examples aria-label="四个 AI 使用场景">
-<section>
-<h2>做一个自己的小工具</h2>
+<div class="layout">
+<div class="tabs" role="tablist" aria-label="选择使用场景" aria-orientation="vertical">
+<button type="button" role="tab" id="work-tab-0" aria-controls="work-panel-0" aria-selected="true" tabindex="0">制作小工具</button>
+<button type="button" role="tab" id="work-tab-1" aria-controls="work-panel-1" aria-selected="false" tabindex="-1">交互式图解</button>
+<button type="button" role="tab" id="work-tab-2" aria-controls="work-panel-2" aria-selected="false" tabindex="-1">整理学习资料</button>
+<button type="button" role="tab" id="work-tab-3" aria-controls="work-panel-3" aria-selected="false" tabindex="-1">扩展网站功能</button>
+</div>
+<div class="panels">
+<section role="tabpanel" id="work-panel-0" aria-labelledby="work-tab-0" data-panel="0" data-active="true">
+<h2>两道菜同时出锅</h2>
 <p>两道菜怎样同时出锅？让 AI 根据食谱制作计时器。</p>
 <div class="demo">
 <small style="text-align:center">距离开饭还有</small>
@@ -54,8 +78,8 @@ svg{display:block;width:100%;height:auto}svg text{font:11px system-ui,sans-serif
 <div class="controls"><button type="button" data-start>开始</button><button type="button" data-reset>重置</button></div>
 </div>
 </section>
-<section>
-<h2>让知识可以操作</h2>
+<section role="tabpanel" id="work-panel-1" aria-labelledby="work-tab-1" data-panel="1" data-active="false" inert aria-hidden="true">
+<h2>交互式二次函数</h2>
 <p>看不懂公式？让 AI 做成交互图解，自己试试改变参数。</p>
 <div class="demo">
 <div class="formula"><i>y</i> = <i>a</i><i>x</i>²</div>
@@ -76,7 +100,7 @@ svg{display:block;width:100%;height:auto}svg text{font:11px system-ui,sans-serif
 <label class="range-row"><span><i>a</i> = <output data-a>1.0</output></span><input type="range" min=".2" max="2" step=".1" value="1" data-slider aria-label="二次函数参数 a"></label>
 </div>
 </section>
-<section>
+<section role="tabpanel" id="work-panel-2" aria-labelledby="work-tab-2" data-panel="2" data-active="false" inert aria-hidden="true">
 <h2>整理一学期的学习资料</h2>
 <p>让 AI 阅读文件，按内容分类、重命名，建立索引。</p>
 <div class="trees">
@@ -84,8 +108,8 @@ svg{display:block;width:100%;height:auto}svg text{font:11px system-ui,sans-serif
 <div><h3>整理后</h3><ul class="tree"><li class="dir">学习资料/<ul><li class="dir">高等数学/<ul><li class="file">第03章讲义.pptx</li><li class="file">第02章习题.pdf</li><li class="file">课堂笔记.docx</li></ul></li><li class="dir">大学物理/<ul><li class="file">课程讲义.pdf</li><li class="file">板书照片.jpg</li><li class="file">期末复习.pdf</li></ul></li><li class="file index">资料索引.md</li></ul></li></ul></div>
 </div>
 </section>
-<section>
-<h2>给常用网站增加功能</h2>
+<section role="tabpanel" id="work-panel-3" aria-labelledby="work-tab-3" data-panel="3" data-active="false" inert aria-hidden="true">
+<h2>商品比价</h2>
 <p>网购时不好比价？让 AI 制作扩展，自动显示单位价格。</p>
 <div class="demo">
 <div class="shop-head"><strong>洗衣液商品页面（示意）</strong><label><input type="checkbox" checked data-extension>启用比价扩展</label></div>
@@ -94,6 +118,8 @@ svg{display:block;width:100%;height:auto}svg text{font:11px system-ui,sans-serif
 <div class="product"><svg viewBox="0 0 140 108" aria-hidden="true"><rect x="55" y="8" width="30" height="13" rx="2" fill="none" stroke="currentColor" stroke-opacity=".65"/><rect x="37" y="21" width="66" height="79" rx="10" fill="none" stroke="currentColor" stroke-opacity=".6"/><rect x="45" y="45" width="50" height="31" rx="2" fill="var(--ann-hover,transparent)" stroke="currentColor" stroke-opacity=".25"/><text x="70" y="58" text-anchor="middle">洗衣液</text><text x="70" y="71" text-anchor="middle">2.5 kg</text></svg><div>洗衣液 2.5 kg 装</div><div class="price">¥45.90</div><div class="unit" data-unit>¥18.36/kg</div></div>
 </div></div>
 </section>
+</div>
+</div>
 </ai-work-examples>
 <script type="module" src="./work-examples.mjs"></script>
 </body></html>
