@@ -4,40 +4,55 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 协作的四个使用场景</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;color:var(--ann-text,#25282d);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
-main{width:100%;margin:0 auto;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr))}
-section{min-width:0;border:1px solid var(--ann-border,#d7dbe0);border-radius:10px;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:8px}
-h2{margin:0;font-size:16px;line-height:1.4;font-weight:700}
-p{margin:0}
-.small{font-size:12px;opacity:.76}
-.figure{margin:0;min-width:0;background:var(--ann-surface,#f3f5f7);border:1px solid var(--ann-border,#d7dbe0);border-radius:7px;padding:10px;flex:1}
-.label{font-size:12px;font-weight:650}
-.muted{opacity:.68}
-svg{display:block;width:100%;height:auto}
-svg text{font-family:inherit;fill:currentColor}
-@media(prefers-color-scheme:dark){body{color:var(--ann-text,#e5e7eb)}.figure{background:var(--ann-surface,#24272c)}section,.figure{border-color:var(--ann-border,#494d55)}}
-.timeline{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));gap:4px;align-items:center;font-size:12px;margin-top:8px}
-.timeline .bar{border-radius:3px;background:#6586ad;color:white;text-align:center;font-size:12px;white-space:nowrap;min-width:0;padding:3px 0}
-.timeline .soup{background:#407e68}.timeline .fry{background:#9a6f35}
-.tick{text-align:right;font-size:10px;opacity:.75}
-.graph{padding:5px 10px}
-.graph input{margin:0 3px 0 4px;vertical-align:middle;accent-color:#4675ae}
-.graph label{font-size:12px;white-space:nowrap}
-.graph .curve{display:none;fill:none;stroke:#397ac2;stroke-width:2.8;stroke-linecap:round}
-#half:checked~svg .half,#one:checked~svg .one,#two:checked~svg .two{display:block}
-.graph .axis{stroke:currentColor;stroke-opacity:.5;stroke-width:1;fill:none}
-.graph .gridline{stroke:currentColor;stroke-opacity:.13;stroke-width:1;stroke-dasharray:3 3}
-.filelist{display:grid;gap:4px;font-size:12px}
-.file{border:1px solid var(--ann-border,#d7dbe0);background:var(--ann-bg,#fff);border-radius:4px;padding:4px 7px}
-.down{text-align:center;font-size:12px;margin:5px 0;opacity:.75}
-.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-size:12px;text-align:center}
-.folder{padding:5px 3px;border:1px solid #729784;border-radius:4px;background:rgba(99,155,127,.12)}
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.product{border:1px solid var(--ann-border,#d7dbe0);background:var(--ann-bg,#fff);border-radius:5px;padding:7px;min-width:0}
-.product b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.unit{font-size:13px;font-weight:650;display:block;margin-top:6px;padding-top:5px;border-top:1px dashed #729784;color:inherit}
-@media(prefers-color-scheme:dark){.file,.product{background:var(--ann-bg,#1c1f23)}.graph .curve{stroke:#77aeef}}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: transparent;
+  color: var(--ann-text, CanvasText);
+  font: 15px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+  --line: var(--ann-border, #a9aaa0);
+  --muted: var(--ann-muted, currentColor);
+  --accent: var(--ann-accent, currentColor);
+}
+main { margin: 0; min-width: 0; display: grid; gap: 12px; }
+h2, h3, p { margin: 0; }
+h2 { font-size: 16px; line-height: 1.45; font-weight: 650; }
+h3 { font-size: 15px; font-weight: 650; }
+small, .small { font-size: 13px; color: var(--muted); }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: inherit; fill: currentColor; }
+
+.panel { min-width: 0; border-top: 1px solid var(--line); padding: 10px 0 0; display: grid; gap: 9px; align-content: start; }
+.surface { padding: 4px 0; }
+.user { border-left: 2px solid var(--line); padding: 2px 0 2px 12px; }
+.role { display: block; font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+.result { border-left: 2px solid var(--accent); padding: 2px 0 2px 10px; }
+.label { font-size: 13px; font-weight: 600; }
+main { grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr)); gap: 20px 24px; align-items: start; }
+section { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 7px; }
+.figure { min-width: 0; margin: 3px 0 0; }
+.muted { color: var(--muted); }
+.timeline { display: grid; grid-template-columns: 40px repeat(6,minmax(0,1fr)); gap: 4px; align-items: center; font-size: 13px; margin-top: 8px; }
+.timeline .bar { border: 1px solid var(--accent); text-align: center; white-space: nowrap; padding: 2px 0; min-width: 0; }
+.timeline .soup { border-color: var(--muted); }
+.timeline .fry { border-style: dashed; }
+.tick { font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; }
+.graph input { margin: 0 4px 0 5px; vertical-align: middle; accent-color: var(--accent); }
+.graph label { font-size: 13px; white-space: nowrap; }
+.graph svg { max-width: 320px; margin: 4px auto 0; }
+.graph .curve { display: none; fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linecap: round; }
+#half:checked~svg .half,#one:checked~svg .one,#two:checked~svg .two { display: block; }
+.graph .axis { stroke: currentColor; stroke-opacity: .55; stroke-width: 1; fill: none; }
+.graph .gridline { stroke: currentColor; stroke-opacity: .18; stroke-width: 1; stroke-dasharray: 3 3; }
+.filelist { display: grid; gap: 2px; font-size: 13px; }
+.file { border-bottom: 1px solid var(--line); padding: 3px 0; }
+.down { text-align: center; font-size: 13px; color: var(--muted); margin: 6px 0; }
+.folders { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; font-size: 13px; text-align: center; }
+.folder { padding: 4px 2px; border: 1px solid var(--line); }
+.prices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.product { border-top: 1px solid var(--line); padding: 5px 0; min-width: 0; }
+.product b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+.unit { font-size: 14px; font-weight: 650; display: block; margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -85,7 +100,7 @@ svg text{font-family:inherit;fill:currentColor}
 </div>
 <div class="down">↓ 按内容整理</div>
 <div class="folders" aria-hidden="true"><div class="folder">课程讲义/</div><div class="folder">课堂笔记/</div><div class="folder">习题资料/</div></div>
-<div class="file" style="margin-top:5px;font-size:12px">资料索引.md</div>
+<div class="file" style="margin-top:5px;font-size:13px">资料索引.md</div>
 </div>
 </section>
 <section>
