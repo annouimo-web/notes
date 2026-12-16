@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 协作的四个使用场景</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ann-text,#25282d);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:100%;margin:0 auto;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr))}
+section{min-width:0;border:1px solid var(--ann-border,#d7dbe0);border-radius:10px;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:8px}
+h2{margin:0;font-size:16px;line-height:1.4;font-weight:700}
+p{margin:0}
+.small{font-size:12px;opacity:.76}
+.figure{margin:0;min-width:0;background:var(--ann-surface,#f3f5f7);border:1px solid var(--ann-border,#d7dbe0);border-radius:7px;padding:10px;flex:1}
+.label{font-size:12px;font-weight:650}
+.muted{opacity:.68}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit;fill:currentColor}
+@media(prefers-color-scheme:dark){body{color:var(--ann-text,#e5e7eb)}.figure{background:var(--ann-surface,#24272c)}section,.figure{border-color:var(--ann-border,#494d55)}}
+.timeline{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));gap:4px;align-items:center;font-size:12px;margin-top:8px}
+.timeline .bar{border-radius:3px;background:#6586ad;color:white;text-align:center;font-size:12px;white-space:nowrap;min-width:0;padding:3px 0}
+.timeline .soup{background:#407e68}.timeline .fry{background:#9a6f35}
+.tick{text-align:right;font-size:10px;opacity:.75}
+.graph{padding:5px 10px}
+.graph input{margin:0 3px 0 4px;vertical-align:middle;accent-color:#4675ae}
+.graph label{font-size:12px;white-space:nowrap}
+.graph .curve{display:none;fill:none;stroke:#397ac2;stroke-width:2.8;stroke-linecap:round}
+#half:checked~svg .half,#one:checked~svg .one,#two:checked~svg .two{display:block}
+.graph .axis{stroke:currentColor;stroke-opacity:.5;stroke-width:1;fill:none}
+.graph .gridline{stroke:currentColor;stroke-opacity:.13;stroke-width:1;stroke-dasharray:3 3}
+.filelist{display:grid;gap:4px;font-size:12px}
+.file{border:1px solid var(--ann-border,#d7dbe0);background:var(--ann-bg,#fff);border-radius:4px;padding:4px 7px}
+.down{text-align:center;font-size:12px;margin:5px 0;opacity:.75}
+.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-size:12px;text-align:center}
+.folder{padding:5px 3px;border:1px solid #729784;border-radius:4px;background:rgba(99,155,127,.12)}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.product{border:1px solid var(--ann-border,#d7dbe0);background:var(--ann-bg,#fff);border-radius:5px;padding:7px;min-width:0}
+.product b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.unit{font-size:13px;font-weight:650;display:block;margin-top:6px;padding-top:5px;border-top:1px dashed #729784;color:inherit}
+@media(prefers-color-scheme:dark){.file,.product{background:var(--ann-bg,#1c1f23)}.graph .curve{stroke:#77aeef}}
+</style>
+</head>
+<body>
+<main aria-label="四个 AI 使用场景">
+<section>
+<h2>制作解决实际需求的小工具</h2>
+<p>同时做几道菜，不知道怎样安排时间？把食谱交给 AI，让它制作一个烹饪计时工具。</p>
+<div class="figure" role="img" aria-label="烹饪时间表示意：先备菜，随后炖汤，同时安排炒菜，最后一起出锅。">
+<div class="label">两道菜的烹饪时间安排</div>
+<div class="timeline" aria-hidden="true">
+<span></span><span class="tick" style="grid-column:2">0</span><span class="tick" style="grid-column:4">10</span><span class="tick" style="grid-column:6">20</span><span class="tick" style="grid-column:7">30 分</span>
+<span style="grid-column:1">备菜</span><span class="bar" style="grid-column:2/span 2">准备</span><span style="grid-column:7"></span>
+<span style="grid-column:1">炖汤</span><span class="bar soup" style="grid-column:3/span 5">炖煮</span>
+<span style="grid-column:1">炒菜</span><span class="bar fry" style="grid-column:6/span 2">炒制</span>
+</div>
+<p class="small" style="margin-top:8px;text-align:right">两道菜尽量同时出锅</p>
+</div>
+</section>
+<section>
+<h2>创造适合自己的学习资料</h2>
+<p>书上的公式和图片看不懂？让 AI 制作可以操作的图解，观察不同条件下会发生什么。</p>
+<div class="figure graph">
+<div class="label">试试改变 y = ax² 中的 a</div>
+<input id="half" type="radio" name="coefficient" value="0.5"><label for="half">0.5</label>
+<input id="one" type="radio" name="coefficient" value="1" checked><label for="one">1</label>
+<input id="two" type="radio" name="coefficient" value="2"><label for="two">2</label>
+<svg viewBox="0 0 260 116" role="img" aria-label="二次函数图像，a 越大，抛物线开口越窄。">
+<path class="gridline" d="M36 17H224 M36 59H224 M83 17V101 M177 17V101"/>
+<path class="axis" d="M20 101H239 M130 107V7 M235 98L239 101L235 104 M127 11L130 7L133 11"/>
+<g font-size="10"><text x="243" y="106">x</text><text x="137" y="11">y</text><text x="31" y="113">−2</text><text x="79" y="113">−1</text><text x="135" y="113">0</text><text x="174" y="113">1</text><text x="220" y="113">2</text><text x="118" y="62">4</text><text x="118" y="20">8</text></g>
+<path class="curve half" d="M36 80 Q130 122 224 80"/>
+<path class="curve one" d="M36 59 Q130 143 224 59"/>
+<path class="curve two" d="M36 17 Q130 185 224 17"/>
+</svg>
+</div>
+</section>
+<section>
+<h2>整理自己的学习资料</h2>
+<p>一个学期积累了大量课件、笔记和习题？让 AI 根据内容分类、重命名，并建立方便查阅的索引。</p>
+<div class="figure" role="img" aria-label="原始文件混杂，整理后形成课程讲义、课堂笔记、习题资料和资料索引。">
+<div class="filelist" aria-hidden="true">
+<div class="file">课件最终版.pdf</div>
+<div class="file">IMG_0312.jpg</div>
+<div class="file">课堂笔记.docx</div>
+</div>
+<div class="down">↓ 按内容整理</div>
+<div class="folders" aria-hidden="true"><div class="folder">课程讲义/</div><div class="folder">课堂笔记/</div><div class="folder">习题资料/</div></div>
+<div class="file" style="margin-top:5px;font-size:12px">资料索引.md</div>
+</div>
+</section>
+<section>
+<h2>给自己常用的网站增加功能</h2>
+<p>网购时，不同规格的商品很难直接比较价格？让 AI 制作一个浏览器扩展，自动显示商品的单位价格。</p>
+<div class="figure">
+<div class="label">洗衣液价格比较 <span class="small muted">（示意）</span></div>
+<div class="prices" style="margin-top:8px">
+<div class="product"><div class="small">1.5 kg 装</div><b>¥29.90</b><span class="unit">¥19.93/kg</span></div>
+<div class="product"><div class="small">2.5 kg 装</div><b>¥45.90</b><span class="unit">¥18.36/kg</span></div>
+</div>
+<p class="small" style="margin-top:9px">虚线下方是扩展新增的信息。商品及价格为虚构数据。</p>
+</div>
+</section>
+</main>
+</body>
+</html>

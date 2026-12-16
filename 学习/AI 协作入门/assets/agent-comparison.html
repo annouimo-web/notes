@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatbot 与 Agent 的典型工作界面</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ann-text,#25282d);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:100%;margin:0 auto;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr))}
+section{min-width:0;border:1px solid var(--ann-border,#d7dbe0);border-radius:10px;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:8px}
+h2{margin:0;font-size:16px;line-height:1.4;font-weight:700}
+p{margin:0}
+.small{font-size:12px;opacity:.76}
+.figure{margin:0;min-width:0;background:var(--ann-surface,#f3f5f7);border:1px solid var(--ann-border,#d7dbe0);border-radius:7px;padding:10px;flex:1}
+.label{font-size:12px;font-weight:650}
+.muted{opacity:.68}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit;fill:currentColor}
+@media(prefers-color-scheme:dark){body{color:var(--ann-text,#e5e7eb)}.figure{background:var(--ann-surface,#24272c)}section,.figure{border-color:var(--ann-border,#494d55)}}
+section{padding:0;gap:0}
+header{padding:10px 12px;border-bottom:1px solid var(--ann-border,#d7dbe0);background:var(--ann-surface,#f3f5f7)}
+header p{font-size:12px;opacity:.75}
+.chat{padding:12px;display:flex;flex-direction:column;gap:9px;font-size:13px;flex:1}
+.message{background:var(--ann-surface,#f3f5f7);border-radius:7px;padding:8px 10px}
+.user{margin-left:14px}
+.sender{font-size:11px;opacity:.7;display:block;margin-bottom:3px}
+.attach{font-size:12px;opacity:.78;border-bottom:1px solid var(--ann-border,#d7dbe0);padding-bottom:5px;margin-bottom:5px}
+.reply{padding:2px 0;line-height:1.65}
+.reply p+p{margin-top:6px}
+.status{font-size:12px;padding:8px 10px;border-top:1px solid var(--ann-border,#d7dbe0);opacity:.8;margin-top:auto}
+.workspace{display:grid;grid-template-columns:minmax(88px,34%) minmax(0,1fr);flex:1}
+.files{padding:9px 6px;background:var(--ann-surface,#f3f5f7);border-right:1px solid var(--ann-border,#d7dbe0);font-size:11px;line-height:1.5}
+.tree{display:grid;gap:6px;margin-top:8px}
+.tree span{display:block}
+.tree .child{padding-left:7px}
+.foldermark{display:inline-block;width:10px;height:8px;margin-right:3px;border:1px solid currentColor;border-radius:1px;opacity:.65;position:relative}
+.foldermark:before{content:"";width:4px;height:2px;position:absolute;left:-1px;top:-3px;background:currentColor}
+.new{border-left:2px solid #548e73;padding-left:5px;background:rgba(95,156,127,.1)}
+.agentlog{padding:9px;display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px}
+.agentlog .message{padding:7px}
+.step{display:grid;grid-template-columns:13px 1fr;gap:3px;align-items:start}
+.check{font-weight:bold;color:#28734e}
+.feedback{border-left:2px solid #a88b55;background:rgba(168,139,85,.1);padding:5px 6px;margin-left:4px}
+@media(prefers-color-scheme:dark){header,.message,.files{background:var(--ann-surface,#292d32)}.check{color:#8ac6a5}}
+</style>
+</head>
+<body>
+<main aria-label="两种典型的 AI 产品界面示意">
+<section>
+<header><h2>Chatbot</h2><p>典型的聊天式产品</p></header>
+<div class="chat">
+<div class="message user"><span class="sender">你</span><div class="attach">附件：课件.pdf、笔记.docx、习题.pdf</div>帮我按课程整理这些学习资料，保留原文件。</div>
+<div class="reply"><span class="sender">AI</span><p>建议按课程建立文件夹，每门课程下再分为讲义、笔记和习题。</p><p>这三份文件可以归入高等数学。你可以新建相应的文件夹，再把资料复制进去。</p></div>
+</div>
+<div class="status">人根据建议操作文件，并决定下一步。</div>
+</section>
+<section>
+<header><h2>Agent</h2><p>带有工作区和执行工具的产品</p></header>
+<div class="workspace">
+<div class="files"><strong>学习资料 /</strong><div class="tree"><span><i class="foldermark"></i>原始资料</span><span class="child">课件.pdf</span><span class="child">笔记.docx</span><span class="child">习题.pdf</span><div class="new"><span><i class="foldermark"></i>高等数学</span><span class="child">讲义/</span><span class="child">笔记/</span><span class="child">习题/</span><span>资料索引.md</span></div></div></div>
+<div class="agentlog">
+<div class="message"><span class="sender">你</span>帮我按课程整理这个文件夹，保留原文件。</div>
+<div class="step"><span class="check">✓</span><span>读取工作区的资料</span></div>
+<div class="step"><span class="check">✓</span><span>识别课程，提出分类方案</span></div>
+<div class="feedback">你：可以，保留原件，复制到新目录。</div>
+<div class="step"><span class="check">✓</span><span>创建目录，复制并重命名</span></div>
+<div class="feedback">发现同名文件，分别保留。</div>
+<div class="step"><span class="check">✓</span><span>生成索引，核对原件与副本</span></div>
+<p>整理完成，可查看工作区。</p>
+</div>
+</div>
+<div class="status">AI 使用工具，根据执行结果继续完成任务。</div>
+</section>
+</main>
+<p class="small" style="margin:8px 0 0;text-align:center">典型工作界面示意，并非具体软件的截图。</p>
+</body>
+</html>
