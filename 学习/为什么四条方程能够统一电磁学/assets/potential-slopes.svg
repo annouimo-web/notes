@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 304" role="img" aria-label="左右两张电势对位置坐标的斜直线图，左图固定y研究φ(x)，右图固定x研究φ(y)，并画出在某点的切线斜率与电场分量之间的负号关系。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <defs><marker id="ps-x" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--curve)"/></marker></defs>
+      <text x="150" y="23" text-anchor="middle" class="figure-title">固定 y，只改变 x</text>
+      <text x="467" y="23" text-anchor="middle" class="figure-title">固定 x，只改变 y</text>
+      <path d="M54 245V55M54 245H282M374 245V55M374 245H607" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
+      <text x="22" y="66" class="tick">φ</text><text x="277" y="264" class="tick">x</text>
+      <text x="343" y="66" class="tick">φ</text><text x="604" y="264" class="tick">y</text>
+      <path d="M69 83L260 207" fill="none" stroke="var(--curve)" stroke-width="3.5"/>
+      <path d="M386 115L587 201" fill="none" stroke="var(--green)" stroke-width="3.5"/>
+      <circle cx="166" cy="146" r="5" fill="var(--red)"/><circle cx="484" cy="157" r="5" fill="var(--red)"/>
+      <path d="M166 146L213 146L213 177" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M484 157L530 157L530 177" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="166" y="113" text-anchor="middle" class="legend">x 向斜率 φₓ</text><text x="483" y="124" text-anchor="middle" class="legend">y 向斜率 φᵧ</text>
+      <text x="148" y="290" text-anchor="middle" class="figure-point">Eₓ = −φₓ</text>
+      <text x="465" y="290" text-anchor="middle" class="figure-point">Eᵧ = −φᵧ</text>
+    </svg>

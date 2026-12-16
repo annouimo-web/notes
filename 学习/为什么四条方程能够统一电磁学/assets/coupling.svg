@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" role="img" aria-label="左边向纸面外的磁场正在增强，环绕它的感应电场顺时针；右边向纸面外的电场正在增强，环绕它的磁场逆时针。表明后两条麦克斯韦方程如何互相联系。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <defs><marker id="f-couple-a" markerWidth="9" markerHeight="9" refX="6" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="var(--curve)"/></marker><marker id="f-couple-b" markerWidth="9" markerHeight="9" refX="6" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="var(--green)"/></marker></defs>
+      <line x1="300" y1="30" x2="300" y2="247" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text x="149" y="22" text-anchor="middle" class="figure-title">磁场随时间增强 → 电场环绕</text>
+      <text x="450" y="22" text-anchor="middle" class="figure-title">电场随时间增强 → 磁场环绕</text>
+      <g><circle cx="108" cy="142" r="10" fill="var(--soft)" stroke="var(--curve)" stroke-width="1.5"/><circle cx="108" cy="142" r="3.5" fill="var(--curve)"/></g><g><circle cx="147" cy="142" r="10" fill="var(--soft)" stroke="var(--curve)" stroke-width="1.5"/><circle cx="147" cy="142" r="3.5" fill="var(--curve)"/></g><g><circle cx="186" cy="142" r="10" fill="var(--soft)" stroke="var(--curve)" stroke-width="1.5"/><circle cx="186" cy="142" r="3.5" fill="var(--curve)"/></g>
+      <g><circle cx="408" cy="142" r="10" fill="var(--soft)" stroke="var(--green)" stroke-width="1.5"/><circle cx="408" cy="142" r="3.5" fill="var(--green)"/></g><g><circle cx="447" cy="142" r="10" fill="var(--soft)" stroke="var(--green)" stroke-width="1.5"/><circle cx="447" cy="142" r="3.5" fill="var(--green)"/></g><g><circle cx="486" cy="142" r="10" fill="var(--soft)" stroke="var(--green)" stroke-width="1.5"/><circle cx="486" cy="142" r="3.5" fill="var(--green)"/></g>
+      <path d="M150 74A73 73 0 0 1 221 141" stroke="var(--curve)" stroke-width="3.5" fill="none" marker-end="url(#f-couple-a)"/>
+      <path d="M450 74A73 73 0 0 0 380 141" stroke="var(--green)" stroke-width="3.5" fill="none" marker-end="url(#f-couple-b)"/>
+      <text x="150" y="113" text-anchor="middle" class="legend">B 增强 ⊙</text>
+      <text x="450" y="113" text-anchor="middle" class="legend">E 增强 ⊙</text>
+      <text x="150" y="233" text-anchor="middle" class="legend">顺时针的 E 环量</text>
+      <text x="450" y="233" text-anchor="middle" class="legend">逆时针的 B 环量</text>
+      <text x="300" y="266" text-anchor="middle" class="tick">⊙ 表示指向纸面外；两幅均为垂直于场方向的局部截面</text>
+    </svg>

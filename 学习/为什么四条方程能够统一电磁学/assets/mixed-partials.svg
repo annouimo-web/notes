@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 300" role="img" aria-label="小矩形ABCD：横向差值上边减下边，或纵向差值右边减左边，都形成相同的四角差。图上分别标注水平步长h、竖直步长k。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <defs>
+        <marker id="mp-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--curve)"/></marker>
+        <marker id="mp-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--green)"/></marker>
+      </defs>
+      <rect x="82" y="64" width="242" height="170" rx="1" fill="var(--green)" fill-opacity=".06" stroke="var(--border)" stroke-width="1.5"/>
+      <path d="M90 234H314M90 64H314" stroke="var(--curve)" stroke-width="3.5" marker-end="url(#mp-b)"/>
+      <path d="M82 225V73M324 225V73" stroke="var(--green)" stroke-width="3.5" marker-end="url(#mp-g)"/>
+      <circle cx="82" cy="234" r="4.5" fill="var(--fg)"/><circle cx="324" cy="234" r="4.5" fill="var(--fg)"/>
+      <circle cx="324" cy="64" r="4.5" fill="var(--fg)"/><circle cx="82" cy="64" r="4.5" fill="var(--fg)"/>
+      <text x="61" y="254" class="figure-point">A</text><text x="333" y="254" class="figure-point">B</text><text x="333" y="61" class="figure-point">C</text><text x="61" y="61" class="figure-point">D</text>
+      <text x="203" y="262" text-anchor="middle" class="legend">水平位移 h</text>
+      <text x="56" y="152" text-anchor="middle" class="legend">k</text>
+      <line x1="375" y1="45" x2="375" y2="255" stroke="var(--border)" stroke-width="1.4"/>
+      <path d="M395 72H422" stroke="var(--curve)" stroke-width="3"/>
+      <text x="433" y="76" class="legend">比较上下的水平增量</text>
+      <text x="395" y="102" class="tick">上边 DC − 下边 AB</text>
+      <path d="M395 150H422" stroke="var(--green)" stroke-width="3"/>
+      <text x="433" y="154" class="legend">比较左右的竖直增量</text>
+      <text x="395" y="180" class="tick">右边 BC − 左边 AD</text>
+      <text x="395" y="235" class="figure-point">得到同一个四角差 Δ</text>
+      <text x="325" y="287" text-anchor="middle" class="tick">矩形不是函数图像；它只是输入平面上的四个取样位置。</text>
+    </svg>

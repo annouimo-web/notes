@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 347" role="img" aria-label="三维透视小长方体，左侧蓝色箭头流入，右侧较长的蓝色箭头流出；在远离图形的右侧单独注明两面外法向方向和右通量减左通量">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+<defs><marker id="d-new-flow" markerWidth="8" markerHeight="8" refX="6.7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--curve)"/></marker></defs>
+<text x="14" y="23" class="figure-title">先只比较 x 方向的左右两个面</text>
+<path d="M136 97L284 97L339 57L190 57Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="1.5"/>
+<path d="M136 97L284 97L284 242L136 242Z" fill="var(--curve)" fill-opacity=".08" stroke="var(--curve)" stroke-width="1.8"/>
+<path d="M284 97L339 57L339 202L284 242Z" fill="var(--green)" fill-opacity=".19" stroke="var(--green)" stroke-width="2.8"/>
+<path d="M136 97L190 57M190 57V202L136 242M190 202L339 202" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 5" fill="none"/>
+<path d="M46 151H134M46 197H134" stroke="var(--curve)" stroke-width="2.7" marker-end="url(#d-new-flow)"/>
+<path d="M337 147H424M337 194H424" stroke="var(--curve)" stroke-width="3.8" marker-end="url(#d-new-flow)"/>
+<text x="66" y="139" class="legend">流入</text><text x="354" y="134" class="legend">流出</text>
+<text x="162" y="284" class="legend" text-anchor="middle">左面朝外：−x</text>
+<text x="329" y="284" class="legend" text-anchor="middle">右面朝外：+x</text>
+<path d="M456 52H456V291" stroke="var(--border)" stroke-width="1.2"/>
+<text x="474" y="84" class="figure-point">右侧通量</text>
+<text x="474" y="110" class="figure-point">减去左侧通量</text>
+<text x="474" y="151" class="legend">两面面积相同</text>
+<text x="474" y="180" class="legend">右侧场分量更大</text>
+<text x="474" y="209" class="legend">→ 净向外流出为正</text>
+<text x="474" y="268" class="tick">另外两对面也类似</text>
+<text x="17" y="329" class="tick">画的是通量的方向与大小比较，不代表仅凭几根箭头就能证明散度公式。</text>
+</svg>

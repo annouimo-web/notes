@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-label="从点到有向线段、面片、体积：其中一根短箭头为u，两根短箭头u和v形成有向平行四边形，三根短箭头u、v、w张成有向平行六面体">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+<defs><marker id="form-arr-v" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--curve)"/></marker></defs>
+<text x="69" y="25" class="figure-title" text-anchor="middle">0 个方向</text><text x="215" y="25" class="figure-title" text-anchor="middle">1 个方向</text><text x="369" y="25" class="figure-title" text-anchor="middle">2 个方向</text><text x="531" y="25" class="figure-title" text-anchor="middle">3 个方向</text>
+<circle cx="69" cy="118" r="6.5" fill="var(--curve)"/><text x="69" y="167" class="tick" text-anchor="middle">点：数值</text>
+<path d="M180 144L249 81" stroke="var(--curve)" stroke-width="3.2" fill="none" marker-end="url(#form-arr-v)"/><circle cx="180" cy="144" r="3" fill="var(--fg)"/><text x="250" y="69" class="figure-point">u</text>
+<text x="215" y="184" class="tick" text-anchor="middle">有向线段</text>
+<path d="M319 139L380 116L423 145L362 168Z" fill="var(--green)" fill-opacity=".18" stroke="var(--green)" stroke-width="2"/>
+<path d="M319 139L380 116M319 139L362 168" stroke="var(--curve)" stroke-width="3" marker-end="url(#form-arr-v)"/>
+<text x="385" y="105" class="figure-point">u</text><text x="364" y="187" class="figure-point">v</text>
+<text x="370" y="211" class="tick" text-anchor="middle">有向面积元素</text>
+<path d="M475 128L525 108L568 131L518 151Z" fill="var(--green)" fill-opacity=".14" stroke="var(--green)" stroke-width="2"/>
+<path d="M475 128L475 68L525 48L568 71L568 131M475 68L518 91L568 71M518 91L518 151M525 48L525 108" fill="none" stroke="var(--curve)" stroke-opacity=".6" stroke-width="1.8"/>
+<path d="M475 128L525 108M475 128L518 151M475 128V68" fill="none" stroke="var(--curve)" stroke-width="2.9" marker-end="url(#form-arr-v)"/>
+<text x="532" y="101" class="figure-point">u</text><text x="523" y="170" class="figure-point">v</text><text x="459" y="60" class="figure-point">w</text>
+<text x="539" y="212" class="tick" text-anchor="middle">有向体积元素</text>
+<text x="310" y="233" text-anchor="middle" class="tick">方向向量可记作 dr₁、dr₂、dr₃；也可简记为 u、v、w。</text>
+</svg>

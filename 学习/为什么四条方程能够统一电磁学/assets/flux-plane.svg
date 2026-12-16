@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 320" role="img" aria-label="由两条三维切向边计算得到法向量的斜平面。红色磁场箭头与蓝色法向量在空间夹角θ；右侧标注通量来自磁场沿法向的分量。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <defs>
+        <marker id="fp-red-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--red)"/></marker>
+        <marker id="fp-blue-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--curve)"/></marker>
+      </defs>
+      <text x="17" y="22" class="figure-title">一块斜平面，四根平行磁场箭头</text>
+      <path d="M185.0 150.0 L333.5 193.4 L268.5 233.4 L120.0 190.0 Z" fill="var(--green)" fill-opacity=".15" stroke="var(--curve)" stroke-width="2.6"/>
+      <path d="M232.5 205.8 L318.2 109.3" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-opacity=".62" marker-end="url(#fp-red-arr)"/><path d="M254.2 237.3 L339.9 140.7" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-opacity=".62" marker-end="url(#fp-red-arr)"/><path d="M136.3 196.3 L221.9 99.7" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-opacity=".62" marker-end="url(#fp-red-arr)"/>
+      <path d="M226.8 191.7 L305.0 103.5" fill="none" stroke="var(--red)" stroke-width="3.5" marker-end="url(#fp-red-arr)"/>
+      <path d="M226.8 191.7 L232.5 73.4" fill="none" stroke="var(--curve)" stroke-width="4" marker-end="url(#fp-blue-arr)"/>
+      <circle cx="226.75" cy="191.725" r="4.5" fill="var(--fg)"/>
+      <text x="207.48105557073725" y="63.42844835552822" class="figure-point">n̂</text>
+      <text x="314.975" y="101.525" class="figure-point">B</text>
+      <text x="201" y="222" class="figure-point">S</text>
+      <path d="M 227.75 165.725 Q 243.75 165.725 246.75 171.725" fill="none" stroke="var(--fg)" stroke-width="1.6"/>
+      <text x="248.75" y="159.725" class="figure-point">θ</text>
+      <line x1="423" y1="48" x2="423" y2="276" stroke="var(--border)" stroke-width="1.2"/>
+      <text x="443" y="83" class="figure-point">红色：磁场 B</text>
+      <text x="443" y="120" class="figure-point">蓝色：单位法向 n̂</text>
+      <text x="443" y="160" class="legend">θ 是 B 与 n̂ 的夹角</text>
+      <text x="443" y="197" class="figure-point">沿法向的分量</text>
+      <text x="443" y="224" class="legend">B cosθ</text>
+      <text x="443" y="265" class="legend">Φ = BA cosθ</text>
+      <text x="17" y="310" class="tick">法向由平面两条不平行的三维切向边叉积得到；斜投影后屏幕夹角未必是直角。</text>
+    </svg>
