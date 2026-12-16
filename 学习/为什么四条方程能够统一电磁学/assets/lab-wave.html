@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让电场与磁场一起传播</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="lab.css"></head><body><section class="box-explorer maxwell-lab" data-kind="wave" aria-label="让电场与磁场一起传播">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让电场与磁场一起传播</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="lab.css"></head><body><maxwell-experiment class="box-explorer maxwell-lab" data-kind="wave" aria-label="让电场与磁场一起传播">
     <div class="lab-heading"><h3>让电场与磁场一起传播</h3><span>电磁波实验</span></div>
     <p class="lab-task">这是三维空间在屏幕上的透视投影：电磁波沿 x 轴前进，蓝色电场沿 y 轴振荡，绿色磁场沿 z 轴振荡。拖动时刻，看两列波峰如何一起移动。</p>
     <svg class="lab-svg" data-wave viewBox="0 0 660 385" role="img" aria-label="电磁波三维透视投影：传播方向为x轴，蓝色电场E沿y轴，绿色磁场B沿z轴，二者始终相互垂直，同相波峰随时间朝x正方向移动"></svg>
     <div class="lab-slide"><label>时刻 <span data-time>0.0</span></label><input type="range" min="0" max="6.28" step="0.05" value="0" data-phase /><button type="button" data-wave-reset>重置</button></div>
     <p class="lab-feedback">在同一位置，蓝色电场箭头沿 y，绿色磁场箭头沿 z；两个方向互相垂直，又都与传播方向 x 垂直。两种振荡同相，满足 E = cB。</p>
     <p class="lab-footnote">这是带透视投影的空间示意，蓝色和绿色曲线连接的是各位置向量的箭头端点，并不代表粒子运动轨迹。为比较形状，将 cB 与 E 取相同的示意幅度。</p>
-  </section><script type="module" src="lab.mjs"></script></body></html>
+  </maxwell-experiment><script type="module" src="lab.mjs"></script></body></html>

@@ -3,7 +3,7 @@ const NS='http://www.w3.org/2000/svg';
 const add=(svg,tag,attrs,txt)=>{
  const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!==undefined)el.textContent=txt;svg.appendChild(el);return el;
 };
-for(const root of document.querySelectorAll('.maxwell-lab')){
+function mount(root){
  if(root.dataset.kind==='field'){
   const svg=root.querySelector('[data-plot]');
   const fields={
@@ -72,3 +72,9 @@ for(const root of document.querySelectorAll('.maxwell-lab')){
   root.querySelector('[data-wave-reset]').addEventListener('click',()=>{slider.value='0';draw(0);});draw(0);
  }
 }
+
+// A local component works in a standalone document or a shadow root.
+class MaxwellExperiment extends HTMLElement {
+ connectedCallback(){if(this.initialized)return;this.initialized=true;mount(this);}
+}
+if(!customElements.get('maxwell-experiment'))customElements.define('maxwell-experiment',MaxwellExperiment);
