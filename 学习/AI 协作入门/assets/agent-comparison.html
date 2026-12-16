@@ -2,83 +2,45 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chatbot 与 Agent 的典型工作界面</title>
+<title>Chatbot 与 Agent 的工作方式</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: transparent;
-  color: var(--ann-text, CanvasText);
-  font: 15px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  overflow-wrap: anywhere;
-  --line: var(--ann-border, #a9aaa0);
-  --muted: var(--ann-muted, currentColor);
-  --accent: var(--ann-accent, currentColor);
-}
-main { margin: 0; min-width: 0; display: grid; gap: 12px; }
-h2, h3, p { margin: 0; }
-h2 { font-size: 16px; line-height: 1.45; font-weight: 650; }
-h3 { font-size: 15px; font-weight: 650; }
-small, .small { font-size: 13px; color: var(--muted); }
-svg { display: block; width: 100%; height: auto; }
-svg text { font-family: inherit; fill: currentColor; }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 18px; align-items: start; }
-.panel { min-width: 0; border-top: 1px solid var(--line); padding: 10px 0 0; display: grid; gap: 9px; align-content: start; }
-.surface { padding: 4px 0; }
-.user { border-left: 2px solid var(--line); padding: 2px 0 2px 12px; }
-.role { display: block; font-size: 13px; color: var(--muted); margin-bottom: 2px; }
-.result { border-left: 2px solid var(--accent); padding: 2px 0 2px 10px; }
-.label { font-size: 13px; font-weight: 600; }
-main { grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr)); gap: 20px; align-items: start; }
-section { min-width: 0; display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
-header p { font-size: 13px; color: var(--muted); }
-.chat { display: grid; gap: 12px; }
-.message { border-left: 2px solid var(--line); padding-left: 10px; }
-.sender { display: block; font-size: 13px; color: var(--muted); margin-bottom: 2px; }
-.attach { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-.reply p+p { margin-top: 6px; }
-.status { font-size: 14px; padding-top: 7px; border-top: 1px solid var(--line); }
-.workspace { display: flex; flex-direction: column; gap: 10px; }
-.files { order: 2; border-top: 1px solid var(--line); padding-top: 7px; font-size: 13px; }
-.tree { display: grid; gap: 2px; margin-top: 4px; }
-.tree span { display: block; }
-.tree .child { padding-left: 14px; }
-.foldermark { display: inline-block; width: 10px; height: 8px; margin-right: 4px; border: 1px solid currentColor; position: relative; }
-.foldermark:before { content: ""; width: 4px; height: 2px; position: absolute; left: -1px; top: -3px; background: currentColor; }
-.new { border-left: 2px solid var(--accent); padding-left: 7px; margin-top: 4px; }
-.agentlog { display: grid; gap: 6px; min-width: 0; }
-.step { display: grid; grid-template-columns: 16px 1fr; gap: 4px; }
-.check { font-weight: 650; color: var(--accent); }
-.feedback { border-left: 1px solid var(--line); color: var(--muted); padding-left: 9px; margin-left: 3px; }
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ann-text,CanvasText);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--line:var(--ann-border,#aaa);--muted:var(--ann-muted,currentColor);--accent:var(--ann-accent,currentColor);overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;min-width:0}
+.cell{min-width:0;border-top:1px solid var(--line);padding:11px 0 13px}
+h2,p,ul{margin:0}
+h2{font-size:16px;line-height:1.45;font-weight:650}
+.label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+header .label{margin:3px 0 0}
+.request{border-left:2px solid var(--line);padding-left:9px}
+.steps{list-style:none;padding:0;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:15px minmax(0,1fr);gap:5px}
+.check{color:var(--accent);font-weight:650}
+.tree,.tree ul{list-style:none;padding:0;margin:0}
+.tree ul{border-left:1px solid var(--line);padding-left:9px;margin:2px 0 2px 6px}
+.tree li{font-size:13px;min-width:0;margin-block:2px}
+.entry{display:flex;align-items:baseline;gap:5px;min-width:0}
+.icon{width:13px;height:13px;flex:none;align-self:center;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;fill:none;color:var(--muted)}
+.new>.entry{font-weight:600;color:var(--accent)}
+.new>.entry .icon{color:inherit}
+.outcome{font-weight:600;font-size:14px;padding-bottom:6px}
+.note{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 0}
+@media(max-width:420px){main{column-gap:12px}h2{font-size:15px}.cell{padding:9px 0 11px}.tree ul{padding-left:5px;margin-left:4px}.entry{gap:3px}.icon{width:11px;height:11px}.tree li{font-size:12px}.request{padding-left:6px}.outcome{font-size:13px}}
 </style>
 </head>
 <body>
-<main aria-label="两种典型的 AI 产品界面示意">
-<section>
-<header><h2>Chatbot（聊天机器人）</h2><p>以对话为主：AI 给建议，人来执行</p></header>
-<div class="chat">
-<div class="message user"><span class="sender">你</span><div class="attach">附件：课件.pdf、笔记.docx、习题.pdf</div>帮我按课程整理这些学习资料，保留原文件。</div>
-<div class="reply"><span class="sender">AI</span><p>建议按课程建立文件夹，每门课程下再分为讲义、笔记和习题。</p><p>这三份文件可以归入高等数学。你可以新建相应的文件夹，再把资料复制进去。</p></div>
-</div>
-<div class="status">人根据建议操作文件，并决定下一步。</div>
-</section>
-<section>
-<header><h2>Agent（智能体）</h2><p>以任务为主：AI 在工作区执行、检查、调整</p></header>
-<div class="workspace">
-<div class="files"><strong>学习资料 /</strong><div class="tree"><span><i class="foldermark"></i>原始资料</span><span class="child">课件.pdf</span><span class="child">笔记.docx</span><span class="child">习题.pdf</span><div class="new"><span><i class="foldermark"></i>高等数学</span><span class="child">讲义/</span><span class="child">笔记/</span><span class="child">习题/</span><span>资料索引.md</span></div></div></div>
-<div class="agentlog">
-<div class="message"><span class="sender">你</span>帮我按课程整理这个文件夹，保留原文件。</div>
-<div class="step"><span class="check">✓</span><span>读取工作区的资料</span></div>
-<div class="step"><span class="check">✓</span><span>识别课程，提出分类方案</span></div>
-<div class="feedback">你：可以，保留原件，复制到新目录。</div>
-<div class="step"><span class="check">✓</span><span>编写并运行程序，批量复制、重命名</span></div>
-<div class="feedback">发现同名文件，分别保留。</div>
-<div class="step"><span class="check">✓</span><span>生成索引，检查原件与副本</span></div>
-<p>整理完成，可查看工作区。</p>
-</div>
-</div>
-<div class="status">AI 使用工具，根据执行结果继续完成任务。</div>
-</section>
+<main aria-label="普通聊天方式与 Agent 工作方式的对照">
+<header class="cell"><h2>Chatbot（聊天机器人）</h2><span class="label">以对话为主</span></header>
+<header class="cell"><h2>Agent（智能体）</h2><span class="label">以任务为主</span></header>
+<div class="cell"><div class="request"><span class="label">你</span><p>帮我按课程整理学习资料，保留原文件。</p></div></div>
+<div class="cell"><div class="request"><span class="label">你</span><p>帮我按课程整理学习资料，保留原文件。</p></div></div>
+<div class="cell"><span class="label">AI 的回答</span><p>这些资料属于高等数学。建议建立讲义、笔记、习题三个文件夹，将文件分别复制进去。</p></div>
+<div class="cell"><span class="label">AI 的行动</span><ul class="steps"><li><span class="check" aria-hidden="true">✓</span><span>读取并分析文件</span></li><li><span class="check" aria-hidden="true">✓</span><span>创建目录、复制文件</span></li><li><span class="check" aria-hidden="true">✓</span><span>检查整理结果</span></li></ul></div>
+<div class="cell"><span class="label">此时的文件夹</span><ul class="tree"><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h5l1.5 1.5h6.5v8h-13Z"/></svg><strong>学习资料/</strong></span><ul><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>课件.pdf</span></span></li><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>笔记.docx</span></span></li><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>习题.pdf</span></span></li></ul></li></ul></div>
+<div class="cell"><span class="label">此时的文件夹</span><ul class="tree"><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h5l1.5 1.5h6.5v8h-13Z"/></svg><strong>学习资料/</strong></span><ul><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>课件.pdf</span></span></li><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>笔记.docx</span></span></li><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>习题.pdf</span></span></li><li class="new"><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h5l1.5 1.5h6.5v8h-13Z"/></svg><span>高等数学/</span></span><ul><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h5l1.5 1.5h6.5v8h-13Z"/></svg><span>讲义/</span></span><ul><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>课件.pdf</span></span></li></ul></li><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h5l1.5 1.5h6.5v8h-13Z"/></svg><span>笔记/</span></span><ul><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>笔记.docx</span></span></li></ul></li><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h5l1.5 1.5h6.5v8h-13Z"/></svg><span>习题/</span></span><ul><li><span class="entry"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4Z M9 1.5v3h3"/></svg><span>习题.pdf</span></span></li></ul></li></ul></li></ul></li></ul></div>
+<div class="cell outcome">你需要自己完成整理。</div>
+<div class="cell outcome">你可以直接检查整理结果。</div>
 </main>
-<p class="small" style="margin:8px 0 0;text-align:center">典型工作界面示意；一些聊天式产品也具备 Agent 能力。</p>
+<p class="note">一些聊天式产品也具备 Agent 能力。</p>
 </body>
 </html>
