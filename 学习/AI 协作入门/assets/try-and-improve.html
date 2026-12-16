@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>试用、检查、继续改</title><style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ann-text,#25282d);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{margin:0 auto;display:grid;gap:10px}
+.panel{min-width:0;border:1px solid var(--ann-border,#d7dbe0);border-radius:9px;padding:12px;display:grid;gap:8px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
+h2,h3,p{margin:0}
+h2{font-size:16px;line-height:1.4}
+h3{font-size:15px}
+small,.small{font-size:12px;opacity:.78}
+.surface{background:var(--ann-surface,#f3f5f7);border-radius:6px;padding:8px 10px}
+.user{margin-left:10%;background:var(--ann-surface,#eef1f5);border-radius:8px 8px 2px 8px;padding:8px 10px;font-size:14px}
+.role{display:block;font-size:11px;opacity:.7;margin-bottom:3px}
+.result{border-left:3px solid #548e73;padding:6px 9px;background:rgba(84,142,115,.09);font-size:14px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit;fill:currentColor}
+@media(prefers-color-scheme:dark){body{color:var(--ann-text,#e5e7eb)}.surface,.user{background:var(--ann-surface,#272b30)}.panel{border-color:var(--ann-border,#494d55)}}
+.calc{display:grid;gap:6px}.label{font-size:12px;font-weight:650}.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.scores span{border:1px solid var(--ann-border,#c9ced4);border-radius:4px;padding:5px;text-align:center;font-variant-numeric:tabular-nums}.scores .empty{opacity:.6;font-size:12px}.number{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.good{color:inherit;border-left:3px solid #548e73;padding-left:7px}
+</style></head><body>
+<main aria-label="制作平均分计算器，试用时发现问题并修改">
+<div class="user"><span class="role">你</span>帮我做个计算平均分的小工具。</div>
+<div class="two">
+<section class="panel">
+<h2>AI 做出了第一版</h2>
+<div class="surface calc"><div class="label">平均分计算器</div><div class="scores"><span>80</span><span>100</span><span class="empty">未填</span></div><small>平均分</small><strong class="number">60</strong></div>
+<div><span class="role">你试了一下</span>空着的一项被算成了 0。这里应该是 90。</div>
+</section>
+<section class="panel">
+<h2>告诉 AI 哪里不对</h2>
+<div class="user" style="margin-left:0"><span class="role">你</span>未填写的成绩不要计入平均分。</div>
+<div class="surface calc"><div class="label">修改后的计算器</div><div class="scores"><span>80</span><span>100</span><span class="empty">未填</span></div><small>平均分</small><strong class="number good">90</strong></div>
+<p class="result">再试一次：结果符合预期。</p>
+</section>
+</div>
+<p class="small" style="text-align:center">示意：不用看懂程序，也可以通过实际试用判断结果。</p>
+</main>
+</body></html>

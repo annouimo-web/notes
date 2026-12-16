@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>换一种解释</title><style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ann-text,#25282d);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{margin:0 auto;display:grid;gap:10px}
+.panel{min-width:0;border:1px solid var(--ann-border,#d7dbe0);border-radius:9px;padding:12px;display:grid;gap:8px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
+h2,h3,p{margin:0}
+h2{font-size:16px;line-height:1.4}
+h3{font-size:15px}
+small,.small{font-size:12px;opacity:.78}
+.surface{background:var(--ann-surface,#f3f5f7);border-radius:6px;padding:8px 10px}
+.user{margin-left:10%;background:var(--ann-surface,#eef1f5);border-radius:8px 8px 2px 8px;padding:8px 10px;font-size:14px}
+.role{display:block;font-size:11px;opacity:.7;margin-bottom:3px}
+.result{border-left:3px solid #548e73;padding:6px 9px;background:rgba(84,142,115,.09);font-size:14px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit;fill:currentColor}
+@media(prefers-color-scheme:dark){body{color:var(--ann-text,#e5e7eb)}.surface,.user{background:var(--ann-surface,#272b30)}.panel{border-color:var(--ann-border,#494d55)}}
+
+</style></head><body>
+<main aria-label="同一个问题，换一种讲法">
+<div class="user"><span class="role">你</span>什么是导数？</div>
+<div class="two">
+<section class="panel">
+<h2>第一次解释</h2>
+<div><span class="role">AI</span>导数是函数在某一点的增量与自变量增量之比的极限。</div>
+<div class="surface small">看不懂这些术语。</div>
+</section>
+<section class="panel">
+<h2>换一种解释</h2>
+<div class="user" style="margin-left:0"><span class="role">你</span>没讲清楚。用生活中的例子和图讲给我听。</div>
+<div><span class="role">AI</span>汽车仪表盘上的速度，就是路程变化的快慢。</div>
+<svg viewBox="0 0 250 90" role="img" aria-label="仪表盘显示汽车当前时速为六十千米每小时。">
+<path d="M80 70 A45 45 0 1 1 170 70" stroke="currentColor" stroke-opacity=".25" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g stroke="currentColor" stroke-opacity=".5"><path d="M89 64L96 64 M100 33L105 40 M125 25V34 M150 33L145 40 M161 64H154"/></g>
+<path d="M125 64L125 34" stroke="#397ac2" stroke-width="3" stroke-linecap="round"/><circle cx="125" cy="64" r="4" fill="#397ac2"/>
+<g font-size="10"><text x="76" y="81">0</text><text x="121" y="21">60</text><text x="169" y="81">120</text></g>
+<text x="125" y="84" text-anchor="middle" font-weight="650" font-size="13">当前速度</text>
+</svg>
+<p class="small">速度是路程对时间的导数。导数描述的是某一时刻的变化率。</p>
+</section>
+</div>
+</main>
+</body></html>
