@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 330" role="img" aria-label="由三维坐标严格投影生成的宽阔绿色切平面平行四边形ACBD与下方灰色水平参考面。点C、D、B到水平面有竖直虚线。B处的竖直高度为4Δx+2Δy，两条路径分别为ACB与ADB。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <defs>
+        <marker id="dp-new-z" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--red)"/></marker>
+      </defs>
+      <text x="17" y="23" class="figure-title">绿色：切平面　　灰色：过 A 的水平参考面</text>
+      <path d="M230.0 70.0 L385.0 155.0 L270.0 290.0 L115.0 205.0 Z" fill="var(--muted)" fill-opacity=".075" stroke="var(--muted)" stroke-opacity=".46" stroke-width="1.7" stroke-dasharray="5 5"/>
+      <path d="M230.0 70.0 L385.0 87.0 L270.0 188.0 L115.0 171.0 Z" fill="var(--green)" fill-opacity=".21" stroke="var(--green)" stroke-width="2.6"/>
+      <path d="M385.0 87.0 L385.0 155.0" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <path d="M115.0 171.0 L115.0 205.0" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <path d="M270.0 290.0 L270.0 188.0" fill="none" stroke="var(--red)" stroke-width="2.9" marker-end="url(#dp-new-z)"/>
+      <path d="M230.0 70.0 L385.0 87.0 L270.0 188.0" fill="none" stroke="var(--curve)" stroke-width="3.7"/>
+      <path d="M230.0 70.0 L115.0 171.0 L270.0 188.0" fill="none" stroke="var(--green)" stroke-width="3.3" stroke-dasharray="7 4"/>
+      <g><circle cx="230" cy="70" r="5" fill="var(--fg)"/><text x="212" y="65" class="figure-point">A</text></g><g><circle cx="385" cy="87" r="5" fill="var(--fg)"/><text x="394" y="82" class="figure-point">C</text></g><g><circle cx="115" cy="171" r="5" fill="var(--fg)"/><text x="96" y="164" class="figure-point">D</text></g><g><circle cx="270" cy="188" r="5" fill="var(--fg)"/><text x="282" y="189" class="figure-point">B</text></g>
+      <circle cx="270" cy="290" r="3.3" fill="var(--muted)"/>
+      <text x="281" y="295" class="tick">B 的水平投影</text>
+      <text x="342" y="141" class="tick">4Δx</text>
+      <text x="81" y="201" class="tick">2Δy</text>
+      <text x="291" y="217" class="figure-point">总高度</text>
+      <text x="290" y="238" class="legend">4Δx + 2Δy</text>
+      <path d="M43 135V70M43 70L39 80M43 70L47 80" fill="none" stroke="var(--fg)" stroke-width="1.8"/>
+      <text x="33" y="64" class="figure-point">z</text>
+      <text x="61" y="92" class="tick">竖直向上</text>
+      <path d="M441 45V304" stroke="var(--border)" stroke-width="1.2"/>
+      <path d="M459 65H480" stroke="var(--curve)" stroke-width="3.2"/>
+      <text x="489" y="70" class="legend">A → C → B</text>
+      <text x="458" y="97" class="tick">先沿 x，再沿 y</text>
+      <text x="458" y="126" class="legend">增加 4Δx，再加 2Δy</text>
+      <path d="M459 159H480" stroke="var(--green)" stroke-width="3.2" stroke-dasharray="6 3"/>
+      <text x="489" y="164" class="legend">A → D → B</text>
+      <text x="458" y="190" class="tick">先沿 y，再沿 x</text>
+      <text x="458" y="219" class="legend">增加 2Δy，再加 4Δx</text>
+      <text x="459" y="266" class="figure-point">同一个 B，同一个高度</text>
+      <text x="458" y="293" class="tick">例：Δx=Δy=1</text>
+    </svg>

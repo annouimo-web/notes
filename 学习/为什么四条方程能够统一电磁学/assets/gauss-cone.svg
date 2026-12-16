@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 318" role="img" aria-label="左侧点电荷发出的两条边界射线形成细锥，在两处截取球面片。右侧同一束射线穿过倾斜小面片，其垂直于径向的投影与球面片对应。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <text x="154" y="22" text-anchor="middle" class="figure-title">① 同一束射线，球面片按 r² 变大</text>
+      <path d="M45 173L286 59L286 285Z" fill="var(--curve)" fill-opacity=".055"/>
+      <path d="M45 173L281 64M45 173L281 282" stroke="var(--curve)" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+      <path d="M129 134Q151 173 129 212" fill="none" stroke="var(--green)" stroke-width="5.5"/>
+      <path d="M239 83Q292 173 239 263" fill="none" stroke="var(--green)" stroke-width="5.5"/>
+      <circle cx="45" cy="173" r="9" fill="var(--red)"/><text x="45" y="177" fill="white" text-anchor="middle" font-size="12">+</text>
+      <text x="103" y="115" class="tick">内球面片</text><text x="215" y="64" class="tick">外球面片</text>
+      <line x1="322" y1="38" x2="322" y2="279" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text x="475" y="22" text-anchor="middle" class="figure-title">② 倾斜面片要计算径向投影</text>
+      <path d="M346 172L616 68M346 172L616 280" fill="none" stroke="var(--curve)" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <path d="M473 132L541 209" stroke="var(--green)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M475 120Q517 173 475 226" stroke="var(--curve)" stroke-width="2.4" fill="none" stroke-dasharray="4 4"/>
+      <path d="M473 132L475 120M541 209L475 226" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <circle cx="346" cy="172" r="8" fill="var(--red)"/>
+      <text x="490" y="117" class="legend">斜面片</text>
+      <text x="425" y="246" class="legend">径向投影面片</text>
+      <text x="314" y="303" text-anchor="middle" class="tick">图是三维锥体的二维剖面；相同射线范围，对应相同有向通量。</text>
+    </svg>

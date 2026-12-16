@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" role="img" aria-label="逆时针走小矩形，右侧向上矢量场比左侧更强，形成正环量；上边下边的水平分量在特例F=(0,x)中都为零">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <defs><marker id="tf-curl-a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="var(--curve)"/></marker><marker id="tf-curl-b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="var(--green)"/></marker></defs>
+      <rect x="112" y="64" width="244" height="164" fill="var(--box)" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <path d="M140 228H324M356 206V82M327 64H142M112 86V205" fill="none" stroke="var(--green)" stroke-width="2.8" marker-end="url(#tf-curl-b)"/>
+      <path d="M91 210V155" stroke="var(--curve)" stroke-width="2.8" marker-end="url(#tf-curl-a)"/>
+      <path d="M380 215V87" stroke="var(--curve)" stroke-width="4.3" marker-end="url(#tf-curl-a)"/>
+      <text x="58" y="113" class="tick">Q(x)</text><text x="388" y="113" class="tick">Q(x+Δx)</text>
+      <text x="234" y="47" class="legend" text-anchor="middle">逆时针正方向</text>
+      <text x="234" y="146" class="figure-point" text-anchor="middle">F=(0,x)</text><text x="234" y="168" class="tick" text-anchor="middle">右侧向上更强</text>
+      <text x="235" y="254" text-anchor="middle" class="tick">环量 = [Q(x+Δx)−Q(x)]Δy</text>
+      <text x="235" y="274" text-anchor="middle" class="tick">除以 ΔxΔy → Qₓ；一般情形还要减去 Pᵧ</text>
+    </svg>

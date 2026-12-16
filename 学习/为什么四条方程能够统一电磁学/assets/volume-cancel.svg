@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 309" role="img" aria-label="两个三维小盒子并排相接，中间共用绿色面片，两侧的外法向方向相反，公共面通量被加一次又减一次。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+      <defs><marker id="vc-right" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="var(--curve)"/></marker><marker id="vc-left" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="var(--red)"/></marker></defs>
+      <path d="M82 102L242 102L285 70L125 70Z" fill="var(--curve)" fill-opacity=".08" stroke="var(--curve)" stroke-width="1.7"/>
+      <path d="M82 102L242 102L242 228L82 228Z" fill="var(--curve)" fill-opacity=".07" stroke="var(--curve)" stroke-width="1.7"/>
+      <path d="M242 102L285 70L285 196L242 228Z" fill="var(--green)" fill-opacity=".22" stroke="var(--green)" stroke-width="3"/>
+      <path d="M285 70L449 70L406 102L242 102Z" fill="var(--red)" fill-opacity=".06" stroke="var(--red)" stroke-width="1.5"/>
+      <path d="M285 70L449 70L449 196L285 196Z" fill="var(--red)" fill-opacity=".04" stroke="var(--red)" stroke-width="1.5"/>
+      <path d="M242 102L406 102L406 228L242 228Z" fill="var(--red)" fill-opacity=".045" stroke="var(--red)" stroke-width="1.5"/>
+      <path d="M406 102L449 70L449 196L406 228Z" fill="var(--red)" fill-opacity=".06" stroke="var(--red)" stroke-width="1.5"/>
+      <path d="M253 146H313" stroke="var(--curve)" stroke-width="3" marker-end="url(#vc-right)"/>
+      <path d="M312 184H251" stroke="var(--red)" stroke-width="3" marker-end="url(#vc-left)"/>
+      <text x="147" y="156" class="figure-point">盒子 A</text><text x="336" y="156" class="figure-point">盒子 B</text>
+      <text x="280" y="48" text-anchor="middle" class="figure-point">公共面</text>
+      <text x="77" y="265" class="legend">A 看这个面：外法向 →</text>
+      <text x="327" y="265" class="legend">B 看这个面：外法向 ←</text>
+      <text x="316" y="295" text-anchor="middle" class="tick">相同的通量贡献，一次取正、一次取负；拼接后只剩外围表面。</text>
+    </svg>

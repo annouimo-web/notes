@@ -1,0 +1,10 @@
+["."]
+name = "Notes"
+description = "以 AI 为主建设的内容仓库"
+columns = ["学习"]
+
+["学习"]
+name = "学习"
+
+["records"]
+name = "研究过程记录"

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 302" role="img" aria-label="等势线沿竖直方向，中央点发出向右的静电场箭头、向左的梯度箭头、向上的等势移动箭头和斜向左上的一般位移；虚线显示斜向位移的水平投影。">
+<style>:root{color-scheme:light dark;--fg:#262824;--muted:#595d55;--border:#b9b9ae;--soft:#edede3;--paper:#faf9f5;--curve:#3869b0;--green:#21814e;--red:#bd4346;--box:#e7ebe8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--fg:#edede2;--muted:#b8b9ad;--border:#727468;--soft:#2b2d27;--paper:#292a25;--curve:#8db5f0;--green:#70c993;--red:#f18b8e;--box:#343b35}}text{fill:var(--fg)}.figure-title{font-size:14px;fill:var(--fg);font-weight:600}.figure-point{font-size:15px;fill:var(--fg);font-weight:600}.tick{font-size:12px;fill:var(--muted)}.legend{font-size:12px;fill:var(--fg)}</style>
+
+<defs><marker id="f-pot-e" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="var(--curve)"/></marker><marker id="f-pot-g" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="var(--red)"/></marker><marker id="f-pot-u" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="var(--green)"/></marker></defs>
+<text x="12" y="20" class="figure-title">电势相同的竖线；向左电势增高，向右电势降低</text>
+<g><line x1="96" y1="52" x2="96" y2="244" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/><text x="96" y="263" text-anchor="middle" class="tick">5 V</text></g><g><line x1="171" y1="52" x2="171" y2="244" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/><text x="171" y="263" text-anchor="middle" class="tick">4 V</text></g><g><line x1="246" y1="52" x2="246" y2="244" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/><text x="246" y="263" text-anchor="middle" class="tick">3 V</text></g><g><line x1="321" y1="52" x2="321" y2="244" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/><text x="321" y="263" text-anchor="middle" class="tick">2 V</text></g><g><line x1="396" y1="52" x2="396" y2="244" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/><text x="396" y="263" text-anchor="middle" class="tick">1 V</text></g><g><line x1="471" y1="52" x2="471" y2="244" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/><text x="471" y="263" text-anchor="middle" class="tick">0 V</text></g>
+<circle cx="246" cy="168" r="5" fill="var(--fg)"/>
+<path d="M246 168V79" stroke="var(--green)" stroke-width="3" marker-end="url(#f-pot-u)"/><text x="259" y="88" class="legend">沿等势线：无变化</text>
+<path d="M246 168H350" stroke="var(--curve)" stroke-width="3.1" marker-end="url(#f-pot-e)"/><text x="358" y="186" class="legend">E</text>
+<path d="M246 168H155" stroke="var(--red)" stroke-width="3" marker-end="url(#f-pot-g)"/><text x="154" y="187" class="legend">∇φ</text>
+<path d="M246 168L173 98" stroke="var(--green)" stroke-width="3" marker-end="url(#f-pot-u)"/>
+<path d="M173 98V168" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.7"/>
+<path d="M173 168H246" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.7"/>
+<text x="109" y="83" class="legend">斜位移 u</text>
+<text x="65" y="119" class="tick">水平投影</text><text x="65" y="135" class="tick">= |u| cosθ</text><text x="210" y="148" class="tick">θ</text>
+<text x="13" y="291" class="tick">沿等势线：0 / 垂直等势线：变化最快 / 斜向：只计算沿梯度的投影</text>
+</svg>

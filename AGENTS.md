@@ -1,32 +1,8 @@
-# why-notes 工作约定
+# AI 协作
 
-本项目属于“自由学习”：通过组织可探索的解释来学习数学与物理。保留人的教学意图与关键推理，自动构建不得调用 LLM 重新生成正文。
+遵循 [通用 AI 协作方法](https://github.com/Annouimo-Atlas/methodology/blob/main/AGENTS.md)，按任务需要阅读专项约定。
 
-**制作讲义前必须先阅读 [`docs/learning-principles.md`](docs/learning-principles.md)。** 先确保初学者能沿图解与推理建立理解，再考虑凝练表述、排版和交互；不得仅为了缩短篇幅删去必要例子和关键推理。
-
-## 内容与实现
-
-- 正文只维护在 src/content/notes/<slug>/index.mdx；docs/briefs/<slug>.md 保存设计依据、交互约定和未决问题，不复制整篇正文。
-- 核心问题、解释顺序、关键交互按制作说明实现。数学错误可直接修正，并在交付中说明有意义的改动。大幅删减例子或改变教学路线先讨论。
-- 通用排版与交互细节自行完成。优先准确、可阅读、可操作。
-- 不将单篇的数学交互强行抽象为全站框架。出现真实复用需求后再提炼。
-- KaTeX 渲染器、样式和字体必须来自同一版本；检查行内上下标和独立公式的实际显示，不能只验证构建成功。
-- 图像用于展示；不能根据有限采样宣称函数满足数学性质。状态反馈必须有数学依据。
-- 支持触屏和键盘；不依赖悬停。停止操作时不保留无用动画循环。
-- 新主题默认 draft: true。没有用户发布指令时留在制作分支，禁止合并 main。
-
-## 命令与验证
-
-- npm ci：安装锁定依赖。
-- npm run dev：包含草稿的本地预览。
-- npm run check：类型检查及数学行为测试。
-- npm run build:preview：包含草稿，带 noindex 的预览构建。
-- npm run build：正式构建，排除草稿。
-- npm run new:note -- slug "标题"：新建正文与制作说明。
-- 数学计算变化增加有意义的边界或反例测试；低影响文字和样式修改不增加镜像测试。
-- 修改交互后检查初始状态、失败、收窄修复、远处再次失败、重置和非法输入。
-- 发布前检查桌面/iPad/窄屏布局、链接及构建。记录未完成的验证，不宣称已通过。
-
-## 发布
-
-仓库是唯一源码。目标：Cloudflare Worker why-notes，正式域名 learn.annouimo.com；分支预览和正式发布分离，但共用同一个 Worker。预览使用同一个 Worker 下的原生 Workers Previews，分支预览不等于正式部署；禁止为每篇讲义或预览额外创建 Worker。正式合并触发自动部署的连接需要在 Cloudflare 中实际完成并验证，不得把计划写成已配置。不得提交凭据、构建产物或 node_modules。
+- 本仓库保存以 AI 为主建设、人参与探索、讨论、决策与审阅的内容。重要认识和解释方向与人讨论；具体实现、必要验证与局部材料积累由 AI 自主完成。尊重既有正文的核心解释，不把内容制作变成固定流程。
+- 采用与 Writing 相同的 [内容导入约定](https://github.com/annouimo-web/website/blob/main/src/public/sections/writing/importer/content.md)：publishing.toml 声明分类和文章，正文 Markdown，图片及独立 HTML 随文章组织。Website 负责预览、渲染与发表。
+- 研究记录按需积累；重要且无法从成果推知的设计理由按需保存。历史学习原则见 docs/learning-principles.md（参考，不是门禁）。按通用约定维护 semantic.toml。
+- dev 用于日常建设，main 只保存经人工确认的正式正文和相关材料。临时分支按需使用，不擅自合并或发布生产。分类、slug 和日期变更按实际发表决定。
