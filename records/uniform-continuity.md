@@ -24,8 +24,8 @@
 
 用户负责提出理解上的疑问、拟定解释与操作顺序，并用试读纠正 AI 对读者体验的判断。AI 协助比较方案、实现和验证。用户明确要把影响以后讲义的共通问题讨论清楚，同时要求在精磨单篇偏离学习时提醒他。固定视野与公式提示落实后，他认可页面，先要求复盘，随后才确认经验稿并授权正式发布。长期经验稿的改动由他人工把关。
 
-上线往返也影响了协作方式。用户两次指出预览概念被用错：先是另建预览 Worker，后来又把 Version URL 当成 Workers Previews。纠正后才建立同一 Worker 下的分支预览，让用户可以试读再决定是否发布。这一段的具体部署记录另见 [部署记录](../deployment.md)。
+上线往返也影响了协作方式。用户两次指出预览概念被用错：先是另建预览 Worker，后来又把 Version URL 当成 Workers Previews。纠正后才建立同一 Worker 下的分支预览，让用户可以试读再决定是否发布。这一段的具体部署记录另见 [部署记录](../docs/deployment.md)。
 
 复盘时，助手提出两个尚无结果的问题。首篇同时花了建站和摸索流程的时间，无法据此判断以后每篇会省多少时间。讲义读起来顺畅，也还要靠合上页面后的独立解释、解题和延迟回顾检验学习成效。本次对话没有记录这些检验的结果。
 
-相关材料见 [制作说明](../briefs/uniform-continuity.md)、[交互设计](../interaction-design.md)和[人工审阅的制作原则](../learning-principles.md)。
+相关材料见 [制作说明](../docs/briefs/uniform-continuity.md)、[交互设计](../docs/interaction-design.md)和[人工审阅的制作原则](../docs/learning-principles.md)。
