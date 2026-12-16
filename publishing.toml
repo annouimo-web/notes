@@ -10,3 +10,7 @@ date = 2026-11-13
 [articles."学习/为什么四条方程能够统一电磁学/为什么四条方程能够统一电磁学？.md"]
 slug = "maxwell-equations"
 date = 2026-11-21
+
+[articles."学习/AI 协作入门/AI 协作入门.md"]
+slug = "ai-collaboration"
+date = 2026-12-16

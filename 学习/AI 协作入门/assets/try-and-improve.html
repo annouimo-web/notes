@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>试用、检查、继续改</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ann-text,CanvasText);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;--line:var(--ann-border,#a9aaa0);--muted:var(--ann-muted,currentColor);--accent:var(--ann-accent,currentColor)}
+ai-average-demo{display:block;min-width:0}
+.calc{border:1px solid var(--line);border-radius:5px;padding:10px 12px;display:grid;gap:8px;width:100%;max-width:420px;margin-inline:auto}
+h2,p{margin:0}
+.head,.average,.feedback{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:15px;font-weight:650}
+.version,.hint{font-size:13px;color:var(--muted)}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+input{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ann-text,CanvasText);background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 4px;text-align:center;font-variant-numeric:tabular-nums}
+output{font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.actions{border-top:1px solid var(--line);padding-top:8px}
+.request{display:grid;gap:4px}
+button{font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 9px;cursor:pointer;min-height:34px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reset{border-color:transparent;flex:none;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:380px){.calc{padding:9px}.scores{gap:5px}input{padding-inline:2px}.feedback{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<ai-average-demo aria-label="试用平均分计算器，发现问题并修改">
+<div class="calc">
+<div class="head"><h2>平均分计算器</h2><span class="version" data-version>第一版</span></div>
+<div class="scores">
+<input type="number" step="any" value="80" placeholder="未填写" aria-label="成绩 1" data-score>
+<input type="number" step="any" value="100" placeholder="未填写" aria-label="成绩 2" data-score>
+<input type="number" step="any" placeholder="未填写" aria-label="成绩 3" data-score>
+</div>
+<div class="average"><span>平均分</span><output data-average aria-live="polite">60</output></div>
+<div class="actions">
+<div class="request" data-request><p class="hint">试用时发现了问题？告诉 AI：</p><button type="button" data-fix>未填写的成绩不要计入平均分。</button></div>
+<div class="feedback" data-feedback hidden><p class="hint" role="status">修改完成，再试试看。</p><button type="button" class="reset" data-reset>重新体验</button></div>
+</div>
+</div>
+</ai-average-demo>
+<script type="module" src="./try-and-improve.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatbot 与 Agent 的工作方式</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ann-text,CanvasText);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--line:var(--ann-border,#aaa);--muted:var(--ann-muted,currentColor);--accent:var(--ann-accent,currentColor);overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:8px;min-width:0;border-block:1px solid var(--line);padding-block:8px}
+.cell{min-width:0}
+h2,p,ul{margin:0}
+h2{font-size:15px;line-height:1.45;font-weight:650}
+.label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+header .label{margin:2px 0 0}
+.request{grid-column:1/-1;border-left:2px solid var(--line);padding:3px 9px;background:var(--ann-hover,transparent)}
+.steps{list-style:none;padding:0;display:grid;gap:1px}
+.steps li{display:grid;grid-template-columns:13px minmax(0,1fr);gap:4px}
+.check{color:var(--accent);font-weight:650}
+.outcome{font-weight:600;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+@media(max-width:420px){main{column-gap:10px;row-gap:7px}h2{font-size:14px}.outcome{font-size:13px}}
+</style>
+</head>
+<body>
+<main aria-label="普通聊天方式与 Agent 工作方式的对照">
+<header class="cell"><h2>Chatbot（聊天机器人）</h2><span class="label">以对话为主</span></header>
+<header class="cell"><h2>Agent（智能体）</h2><span class="label">以任务为主</span></header>
+<div class="request"><span class="label">你向两者提出相同的要求</span><p>帮我按课程整理学习资料，保留原文件。</p></div>
+<div class="cell"><span class="label">AI 的回答</span><p>建议按课程建立文件夹，再将对应资料复制进去。</p></div>
+<div class="cell"><span class="label">AI 的行动</span><ul class="steps"><li><span class="check" aria-hidden="true">✓</span><span>读取并分析文件</span></li><li><span class="check" aria-hidden="true">✓</span><span>创建目录、复制文件</span></li><li><span class="check" aria-hidden="true">✓</span><span>检查整理结果</span></li></ul></div>
+<div class="cell outcome">你需要自己完成整理。</div>
+<div class="cell outcome">你可以直接检查整理结果。</div>
+</main>
+</body>
+</html>
