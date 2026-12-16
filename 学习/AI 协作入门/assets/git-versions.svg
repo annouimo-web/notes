@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="242" viewBox="0 0 560 242" role="img" aria-labelledby="title desc">
 <title id="title">Git 的版本记录</title><desc id="desc">版本一是初始导航页，版本二添加分类，版本三添加搜索。可以比较版本二和版本三的修改；也可以恢复之前记录的版本。</desc>
-<style>text{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;fill:#27313d;font-size:18px}.sub{font-size:15px;fill:#667585}.head{font-size:19px;font-weight:650}.line{fill:none;stroke:#64748b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;fill:#27313d;font-size:21px}.sub{font-size:18px;fill:#667585}.head{font-size:22px;font-weight:650}.line{fill:none;stroke:#64748b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
 <rect width="560" height="242" rx="12" fill="#f5f7fa"/>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5" orient="auto"><path d="M1 1 L6 3.5 L1 6" fill="none" stroke="#64748b" stroke-width="1.2"/></marker></defs>
 <g text-anchor="middle">
