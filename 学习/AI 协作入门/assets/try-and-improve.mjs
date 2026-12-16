@@ -16,14 +16,9 @@ class AverageDemo extends HTMLElement {
     const render = () => {
       const result = average(inputs.map(input => input.value), fixed);
       q('[data-average]').textContent = result === null ? '—' : String(Number(result.toFixed(2)));
-      q('[data-reply]').textContent = fixed
-        ? '已经修改好了，未填写的成绩不再计入平均分。'
-        : '做好了，输入成绩就可以自动计算平均分。';
-      q('[data-hint]').textContent = fixed
-        ? '再试试看，修改后的计算器是否符合你的预期。'
-        : '试着修改成绩，或者留空其中一项。你能发现什么问题？';
+      q('[data-version]').textContent = fixed ? '修改后' : '第一版';
       q('[data-request]').hidden = fixed;
-      q('[data-reset]').hidden = !fixed;
+      q('[data-feedback]').hidden = !fixed;
     };
     inputs.forEach(input => input.addEventListener('input', render, options));
     q('[data-fix]').addEventListener('click', () => { fixed = true; render(); inputs[0].focus(); }, options);

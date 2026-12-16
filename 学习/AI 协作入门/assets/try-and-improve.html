@@ -6,47 +6,40 @@
 <title>试用、检查、继续改</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:transparent;color:var(--ann-text,CanvasText);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;--line:var(--ann-border,#a9aaa0);--muted:var(--ann-muted,currentColor);--accent:var(--ann-accent,currentColor)}
-ai-average-demo{display:grid;gap:16px;min-width:0}
-p,h2{margin:0}
-.turn{display:grid;gap:5px;min-width:0}
-.role{font-size:13px;font-weight:600;color:var(--muted)}
-.user{justify-self:end;width:fit-content;max-width:88%;padding:8px 12px;border-left:2px solid var(--line);background:var(--ann-hover,transparent);border-radius:0 6px 6px 0}
-.reply{padding-inline:2px}
-.calc{border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:12px;width:100%;max-width:420px;margin:4px auto}
-h2{font-size:16px;font-weight:650}
-.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.scores label{display:grid;gap:4px;min-width:0;font-size:13px;color:var(--muted)}
-input{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ann-text,CanvasText);background:transparent;border:1px solid var(--line);border-radius:4px;padding:7px 6px;text-align:center;font-variant-numeric:tabular-nums}
-.average{text-align:center;display:grid;gap:3px}
-.average span,.hint{color:var(--muted);font-size:13px}
-output{font-size:30px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
-button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:7px 12px;cursor:pointer;min-height:36px}
+body{margin:0;background:transparent;color:var(--ann-text,CanvasText);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;--line:var(--ann-border,#a9aaa0);--muted:var(--ann-muted,currentColor);--accent:var(--ann-accent,currentColor)}
+ai-average-demo{display:block;min-width:0}
+.calc{border:1px solid var(--line);border-radius:5px;padding:10px 12px;display:grid;gap:8px;width:100%;max-width:420px;margin-inline:auto}
+h2,p{margin:0}
+.head,.average,.feedback{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:15px;font-weight:650}
+.version,.hint{font-size:13px;color:var(--muted)}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+input{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ann-text,CanvasText);background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 4px;text-align:center;font-variant-numeric:tabular-nums}
+output{font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.actions{border-top:1px solid var(--line);padding-top:8px}
+.request{display:grid;gap:4px}
+button{font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 9px;cursor:pointer;min-height:34px}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.reset{justify-self:start}
+.reset{border-color:transparent;flex:none;color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:380px){.user{max-width:94%}.calc{padding:10px}.scores{gap:5px}input{padding-inline:2px;font-size:15px}}
+@media(max-width:380px){.calc{padding:9px}.scores{gap:5px}input{padding-inline:2px}.feedback{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<ai-average-demo aria-label="制作平均分计算器，试用时发现问题并修改">
-<div class="turn user"><span class="role">你</span><p>帮我做一个计算平均分的小工具。</p></div>
-<div class="turn reply">
-<span class="role">AI</span>
-<p data-reply>做好了，输入成绩就可以自动计算平均分。</p>
+<ai-average-demo aria-label="试用平均分计算器，发现问题并修改">
 <div class="calc">
-<h2>平均分计算器</h2>
+<div class="head"><h2>平均分计算器</h2><span class="version" data-version>第一版</span></div>
 <div class="scores">
-<label>成绩 1<input type="number" step="any" value="80" placeholder="未填写" data-score></label>
-<label>成绩 2<input type="number" step="any" value="100" placeholder="未填写" data-score></label>
-<label>成绩 3<input type="number" step="any" placeholder="未填写" data-score></label>
+<input type="number" step="any" value="80" placeholder="未填写" aria-label="成绩 1" data-score>
+<input type="number" step="any" value="100" placeholder="未填写" aria-label="成绩 2" data-score>
+<input type="number" step="any" placeholder="未填写" aria-label="成绩 3" data-score>
 </div>
 <div class="average"><span>平均分</span><output data-average aria-live="polite">60</output></div>
+<div class="actions">
+<div class="request" data-request><p class="hint">试用时发现了问题？告诉 AI：</p><button type="button" data-fix>未填写的成绩不要计入平均分。</button></div>
+<div class="feedback" data-feedback hidden><p class="hint" role="status">修改完成，再试试看。</p><button type="button" class="reset" data-reset>重新体验</button></div>
 </div>
 </div>
-<p class="hint" data-hint>试着修改成绩，或者留空其中一项。你能发现什么问题？</p>
-<div class="turn user" data-request><span class="role">你</span><button type="button" data-fix>未填写的成绩不要计入平均分。</button></div>
-<button type="button" class="reset" data-reset hidden>重新体验</button>
 </ai-average-demo>
 <script type="module" src="./try-and-improve.mjs"></script>
 </body>
