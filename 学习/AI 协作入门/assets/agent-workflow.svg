@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="340" viewBox="0 0 560 340" role="img" aria-labelledby="title desc">
+<title id="title">普通对话和本地 Agent 的文件协作方式</title>
+<desc id="desc">需要传递文件的对话方式：提出需求，AI 生成文件，手动下载或保存，再打开查看。使用可访问本地文件的 Agent：提出需求，Agent 直接修改文件，查看效果。两者均可继续迭代。</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;fill:#27313d;font-size:18px} .head{font-size:20px;font-weight:650}.sub{font-size:15px;fill:#667585}.node{fill:#fff;stroke:#b7c0ca;stroke-width:1.4}.direct{fill:#e7eff7;stroke:#849bb1;stroke-width:1.4}.line{fill:none;stroke:#64748b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<rect width="560" height="340" rx="12" fill="#f5f7fa"/>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5" orient="auto"><path d="M1 1 L6 3.5 L1 6" fill="none" stroke="#64748b" stroke-width="1.2"/></marker></defs>
+<text class="head" x="24" y="32">需要手动传文件时</text>
+<g text-anchor="middle">
+<rect class="node" x="20" y="50" width="118" height="54" rx="7"/><text x="79" y="83">提出需求</text>
+<rect class="node" x="154" y="50" width="118" height="54" rx="7"/><text x="213" y="83">AI 生成文件</text>
+<rect class="node" x="288" y="50" width="118" height="54" rx="7"/><text x="347" y="73">手动下载</text><text x="347" y="94">或保存</text>
+<rect class="node" x="422" y="50" width="118" height="54" rx="7"/><text x="481" y="83">打开查看</text>
+</g>
+<g class="line" marker-end="url(#arrow)"><path d="M138 77 H152"/><path d="M272 77 H286"/><path d="M406 77 H420"/><path d="M481 104 V124 Q481 132 473 132 H87 Q79 132 79 124 V106"/></g>
+<text class="sub" x="280" y="154" text-anchor="middle">继续修改时，再传一次文件</text>
+<path d="M24 170 H536" stroke="#d5dce4"/>
+<text class="head" x="24" y="201">使用能访问本地文件的 Agent</text>
+<g text-anchor="middle">
+<rect class="node" x="20" y="219" width="154" height="54" rx="7"/><text x="97" y="252">提出需求</text>
+<rect class="direct" x="203" y="219" width="154" height="54" rx="7"/><text x="280" y="242">Agent 直接</text><text x="280" y="263">修改文件</text>
+<rect class="node" x="386" y="219" width="154" height="54" rx="7"/><text x="463" y="252">查看效果</text>
+</g>
+<g class="line" marker-end="url(#arrow)"><path d="M174 246 H201"/><path d="M357 246 H384"/><path d="M463 273 V293 Q463 301 455 301 H105 Q97 301 97 293 V275"/></g>
+<text class="sub" x="280" y="323" text-anchor="middle">直接在已有文件上继续修改</text>
+</svg>
