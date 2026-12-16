@@ -1,51 +1,53 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>试用、检查、继续改</title><style>
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: transparent;
-  color: var(--ann-text, CanvasText);
-  font: 15px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  overflow-wrap: anywhere;
-  --line: var(--ann-border, #a9aaa0);
-  --muted: var(--ann-muted, currentColor);
-  --accent: var(--ann-accent, currentColor);
-}
-main { margin: 0; min-width: 0; display: grid; gap: 12px; }
-h2, h3, p { margin: 0; }
-h2 { font-size: 16px; line-height: 1.45; font-weight: 650; }
-h3 { font-size: 15px; font-weight: 650; }
-small, .small { font-size: 13px; color: var(--muted); }
-svg { display: block; width: 100%; height: auto; }
-svg text { font-family: inherit; fill: currentColor; }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 18px; align-items: start; }
-.panel { min-width: 0; border-top: 1px solid var(--line); padding: 10px 0 0; display: grid; gap: 9px; align-content: start; }
-.surface { padding: 4px 0; }
-.user { border-left: 2px solid var(--line); padding: 2px 0 2px 12px; }
-.role { display: block; font-size: 13px; color: var(--muted); margin-bottom: 2px; }
-.result { border-left: 2px solid var(--accent); padding: 2px 0 2px 10px; }
-.label { font-size: 13px; font-weight: 600; }
-.calc { display: grid; gap: 6px; padding: 0 0 6px; }
-.scores { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
-.scores span { border: 1px solid var(--line); padding: 4px; text-align: center; font-variant-numeric: tabular-nums; }
-.scores .empty { color: var(--muted); font-size: 13px; }
-.number { font-size: 25px; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.good { color: var(--accent); }
-</style></head><body>
-<main aria-label="制作平均分计算器，试用时发现问题并修改">
-<div class="user"><span class="role">你</span>帮我做个计算平均分的小工具。</div>
-<div class="two">
-<section class="panel">
-<h2>AI 做出了第一版</h2>
-<div class="surface calc"><div class="label">平均分计算器</div><div class="scores"><span>80</span><span>100</span><span class="empty">未填</span></div><small>平均分</small><strong class="number">60</strong></div>
-<div><span class="role">你试了一下</span>空着的一项被算成了 0。这里应该是 90。</div>
-</section>
-<section class="panel">
-<h2>告诉 AI 哪里不对</h2>
-<div class="user" ><span class="role">你</span>未填写的成绩不要计入平均分。</div>
-<div class="surface calc"><div class="label">修改后的计算器</div><div class="scores"><span>80</span><span>100</span><span class="empty">未填</span></div><small>平均分</small><strong class="number good">90</strong></div>
-<p class="result">再试一次：结果符合预期。</p>
-</section>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>试用、检查、继续改</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ann-text,CanvasText);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;--line:var(--ann-border,#a9aaa0);--muted:var(--ann-muted,currentColor);--accent:var(--ann-accent,currentColor)}
+ai-average-demo{display:grid;gap:16px;min-width:0}
+p,h2{margin:0}
+.turn{display:grid;gap:5px;min-width:0}
+.role{font-size:13px;font-weight:600;color:var(--muted)}
+.user{justify-self:end;width:fit-content;max-width:88%;padding:8px 12px;border-left:2px solid var(--line);background:var(--ann-hover,transparent);border-radius:0 6px 6px 0}
+.reply{padding-inline:2px}
+.calc{border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:12px;width:100%;max-width:420px;margin:4px auto}
+h2{font-size:16px;font-weight:650}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.scores label{display:grid;gap:4px;min-width:0;font-size:13px;color:var(--muted)}
+input{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ann-text,CanvasText);background:transparent;border:1px solid var(--line);border-radius:4px;padding:7px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.average{text-align:center;display:grid;gap:3px}
+.average span,.hint{color:var(--muted);font-size:13px}
+output{font-size:30px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:7px 12px;cursor:pointer;min-height:36px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reset{justify-self:start}
+[hidden]{display:none!important}
+@media(max-width:380px){.user{max-width:94%}.calc{padding:10px}.scores{gap:5px}input{padding-inline:2px;font-size:15px}}
+</style>
+</head>
+<body>
+<ai-average-demo aria-label="制作平均分计算器，试用时发现问题并修改">
+<div class="turn user"><span class="role">你</span><p>帮我做一个计算平均分的小工具。</p></div>
+<div class="turn reply">
+<span class="role">AI</span>
+<p data-reply>做好了，输入成绩就可以自动计算平均分。</p>
+<div class="calc">
+<h2>平均分计算器</h2>
+<div class="scores">
+<label>成绩 1<input type="number" step="any" value="80" placeholder="未填写" data-score></label>
+<label>成绩 2<input type="number" step="any" value="100" placeholder="未填写" data-score></label>
+<label>成绩 3<input type="number" step="any" placeholder="未填写" data-score></label>
 </div>
-<p class="small" style="text-align:center">示意：不用看懂程序，也可以通过实际试用判断结果。</p>
-</main>
-</body></html>
+<div class="average"><span>平均分</span><output data-average aria-live="polite">60</output></div>
+</div>
+</div>
+<p class="hint" data-hint>试着修改成绩，或者留空其中一项。你能发现什么问题？</p>
+<div class="turn user" data-request><span class="role">你</span><button type="button" data-fix>未填写的成绩不要计入平均分。</button></div>
+<button type="button" class="reset" data-reset hidden>重新体验</button>
+</ai-average-demo>
+<script type="module" src="./try-and-improve.mjs"></script>
+</body>
+</html>
