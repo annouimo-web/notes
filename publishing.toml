@@ -14,3 +14,7 @@ date = 2026-11-21
 [articles."学习/AI 协作入门/AI 协作入门.md"]
 slug = "ai-collaboration"
 date = 2026-12-16
+
+[articles."学习/Attention Is All You Need/Attention Is All You Need.md"]
+slug = "attention-is-all-you-need"
+date = 2026-12-18
