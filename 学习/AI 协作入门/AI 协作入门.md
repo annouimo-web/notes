@@ -177,4 +177,4 @@ AI 的能力在不断发展，我们对 AI 的认识也应该不断更新。
 
 有时，知道还有另一种工具可用，就足以改变你解决问题的方式。
 
-如果想进一步了解相关思想，可以阅读[《自由学习：从知识探索到知识重构》](https://www.annouimo.com/writing/blog/free-learning-exploration/)和[通用 AI 协作方法](https://github.com/Annouimo-Atlas/methodology/blob/main/AGENTS.md)。
+如果想进一步了解相关思想，可以阅读[《自由学习：从知识探索到知识重构》](https://www.annouimo.com/writing/thoughts/free-learning-exploration/)和[通用 AI 协作方法](https://github.com/Annouimo-Atlas/methodology/blob/main/AGENTS.md)。

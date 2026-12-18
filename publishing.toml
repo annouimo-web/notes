@@ -1,6 +1,7 @@
 version = 1
 
 [categories]
+"思考" = "thoughts"
 "学习" = "learning"
 
 [articles."学习/如何理解一致连续/如何理解一致连续？.md"]
@@ -15,6 +16,6 @@ date = 2026-11-21
 slug = "ai-collaboration"
 date = 2026-12-16
 
-[articles."学习/Attention Is All You Need/Attention Is All You Need.md"]
+[articles."思考/Attention Is All You Need/Attention Is All You Need.md"]
 slug = "attention-is-all-you-need"
 date = 2026-12-18
